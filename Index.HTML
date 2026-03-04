@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Grade I Quiz Result - Mini Moguls</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #97bdf7, #79b7f4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 450px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    color: rgb(11, 11, 11);
+}
+
+.logo {
+    width: 200px;
+    margin-bottom: 15px;
+}
+
+h1 { margin: 5px 0; font-size: 22px; }
+h2 { margin: 5px 0 20px; font-weight: normal; font-size: 18px; }
+
+input {
+    width: 85%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 15px;
+    font-size: 16px;
+    text-align: center;
+}
+
+button {
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(45deg, #121111, #101010);
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.result-card {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    display: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: rgb(20, 20, 20);
+    transition: all 0.3s ease;
+    background: rgba(14, 13, 13, 0.4); /* Light background always */
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="The Educator Logo.png" class="logo" alt="School Logo">
+
+    <h1>Grade I Quiz Result</h1>
+    <h2>Mini Moguls</h2>
+
+    <input type="text" id="rollNumber" placeholder="Enter Roll Number">
+    <br>
+    <button onclick="showResult()">Check Result</button>
+
+    <div class="result-card" id="resultCard"></div>
+
+</div>
+
+<script>
+function calculateGrade(percentage) {
+    if (percentage >= 90) return "A+";
+    if (percentage >= 80) return "A";
+    if (percentage >= 70) return "B";
+    if (percentage >= 60) return "C";
+    if (percentage >= 50) return "D";
+    return "F";
+}
+
+var gradeColors = {
+    "A+": "#4caf50",
+    "A": "#8bc34a",
+    "B": "#ffc107",
+    "C": "#ffc107",
+    "D": "#ff9800",
+    "F": "#f44336"
+};
+
+function showResult() {
+    var roll = document.getElementById("rollNumber").value.trim();
+    var card = document.getElementById("resultCard");
+
+    var results = {
+        "720": {name:"HAMZA ALI KHAN", marks:null},
+        "744": {name:"Meer Hadi", marks:null},
+        "753": {name:"HARMAIN HABIBULLAH", marks:13},
+        "754": {name:"DARSHAN KUMAR", marks:12},
+        "755": {name:"Muhammad Hussain", marks:14},
+        "767": {name:"BIBI BANO", marks:null},
+        "773": {name:"Annas Sattar", marks:10},
+        "774": {name:"Muhammad Ahmed", marks:null},
+        "787": {name:"Amna Yasir", marks:12},
+        "788": {name:"Muhammad Moosa Khan", marks:9},
+        "842": {name:"Muhammad Fawad Shahwani", marks:null},
+        "853": {name:"Hareem Umair", marks:11},
+        "879": {name:"Muhammad Umer", marks:13},
+        "880": {name:"Anisha Sharma", marks:11},
+        "900": {name:"Anaya Raj", marks:null},
+        "932": {name:"Ankush Kumar", marks:11},
+        "940": {name:"Hoorain Fatima", marks:12},
+        "960": {name:"Almas Fatima", marks:13},
+        "996": {name:"Hoorain Fatima", marks:9},
+        "1009": {name:"Abbas Ali", marks:10},
+        "1033": {name:"Aisha Shahzad", marks:null},
+        "1045": {name:"Ushna", marks:8},
+        "1053": {name:"Hareem Shafique", marks:11},
+        "1067": {name:"Harsha", marks:null},
+        "1092": {name:"Parizeh", marks:null},
+        "1094": {name:"Muhammad Anas", marks:13}
+    };
+
+    if(results[roll]) {
+        var student = results[roll];
+        card.style.display = "block";
+        card.style.background = "rgba(255,255,255,0.4)"; // always light background
+
+        if(student.marks === null){
+            // Absent text in red
+            card.innerHTML =
+            "<b>Name:</b> " + student.name + "<br>" +
+            "<b>Roll No:</b> " + roll + "<br>" +
+            "<b>Status:</b> <span style='color:red;'>Absent</span>";
+        } else {
+            var percentage = (student.marks / 15) * 100;
+            var grade = calculateGrade(percentage);
+
+            card.style.background = gradeColors[grade];
+            card.style.color = "white";
+            card.innerHTML =
+            "<b>Name:</b> " + student.name + "<br>" +
+            "<b>Roll No:</b> " + roll + "<br>" +
+            "<b>Marks:</b> " + student.marks + " / 15<br>" +
+            "<b>Percentage:</b> " + percentage.toFixed(2) + "%<br>" +
+            "<b>Grade:</b> " + grade;
+        }
+
+    } else {
+        card.style.display = "block";
+        card.style.background = "#f44336";
+        card.style.color = "white";
+        card.innerHTML = "Result Not Found!";
+    }
+}
+</script>
+
+</body>
+</html>
